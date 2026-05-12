@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jagruti Enterprise | Ancient Indian Heritage</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        sandalwood: '#F5F2ED',
+                        earth: '#2D2926',
+                        gold: '#D4AF37',
+                        'muted-gold': '#B8860B',
+                        smoke: '#EAE7E0',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            --color-gold: #D4AF37;
+        }
+        body {
+            background-color: #F5F2ED;
+            color: #2D2926;
+            margin: 0;
+            padding: 0;
+        }
+        .editorial-border {
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        .page-content {
+            display: none;
+        }
+        .page-content.active {
+            display: block;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .editorial-label {
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            font-weight: 700;
+            font-size: 10px;
+        }
+        .editorial-nav {
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 600;
+            font-size: 11px;
+        }
+        .italic-serif {
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="font-sans border-[12px] border-[#D4AF37]/20 min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b editorial-border py-8 bg-[#F5F2ED]/90 backdrop-blur-sm">
+        <div class="container mx-auto px-12 flex items-center justify-between">
+            <div class="flex flex-col cursor-pointer" onclick="showPage('home')">
+                <span class="font-serif text-3xl tracking-tighter leading-none uppercase">JAGRUTI</span>
+                <span class="text-[10px] tracking-[0.3em] uppercase opacity-70">Enterprise • Ahmedabad</span>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-10">
+                <button onclick="showPage('home')" class="editorial-nav nav-link active opacity-100 border-b border-earth" data-page="home">Heritage</button>
+                <button onclick="showPage('products')" class="editorial-nav nav-link opacity-50 hover:opacity-100" data-page="products">Collections</button>
+                <button onclick="showPage('corporate')" class="editorial-nav nav-link opacity-50 hover:opacity-100" data-page="corporate">Corporate Gifting</button>
+                <button onclick="showPage('wisdom')" class="editorial-nav nav-link opacity-50 hover:opacity-100" data-page="wisdom">Wisdom</button>
+                <button onclick="showPage('contact')" class="editorial-nav nav-link opacity-50 hover:opacity-100" data-page="contact">Contact</button>
+                
+                <button onclick="showPage('contact')" class="px-6 py-2 border border-earth text-[10px] uppercase tracking-widest font-bold hover:bg-earth hover:text-sandalwood transition-all">
+                    Inquiry
+                </button>
+            </div>
+            
+            <button class="lg:hidden" id="mobile-toggle">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-[140px]">
+        
+        <!-- HOME PAGE -->
+        <div id="home" class="page-content active">
+            <section class="grid grid-cols-1 lg:grid-cols-12 min-h-[75vh]">
+                <div class="col-span-1 lg:col-span-5 p-12 lg:p-24 flex flex-col justify-center border-r editorial-border">
+                    <span class="editorial-label text-muted-gold mb-8 block italic">Ancient Indian Heritage</span>
+                    <h1 class="font-serif text-6xl lg:text-7xl leading-[0.9] mb-10 tracking-tighter">
+                        Ancient <br/> <span class="italic">Purity</span> for <br/> Modern <br/> Living
+                    </h1>
+                    <p class="text-sm leading-relaxed opacity-80 mb-12 max-w-sm">
+                        Premium Cow Dung Dhoop inspired by India’s timeless traditions. Crafted in Ahmedabad with devotion, sustainability, and modern elegance.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="showPage('products')" class="bg-earth text-sandalwood px-10 py-5 text-[10px] uppercase tracking-widest font-bold shadow-2xl hover:brightness-125 transition-all">
+                            Explore Collections
+                        </button>
+                        <button onclick="showPage('corporate')" class="border border-gold px-10 py-5 text-[10px] uppercase tracking-widest font-bold text-muted-gold hover:bg-gold hover:text-white transition-all">
+                            Corporate Gifting
+                        </button>
+                    </div>
+                </div>
+                <div class="col-span-1 lg:col-span-7 flex flex-col">
+                    <div class="h-3/5 min-h-[400px] relative flex items-center justify-center overflow-hidden bg-smoke">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-gold/10 to-transparent"></div>
+                        <div class="w-4/5 h-4/5 border editorial-border p-4">
+                            <div class="w-full h-full relative overflow-hidden bg-white/20">
+                                <img src="https://images.unsplash.com/photo-1541480601022-2308c0f02487?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover opacity-80">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="text-center">
+                                        <div class="w-[1px] h-32 bg-gradient-to-t from-muted-gold to-transparent mx-auto opacity-60"></div>
+                                        <span class="font-serif italic text-4xl text-muted-gold/80 mt-6 block tracking-widest">Sacred Smoke</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="h-2/5 grid grid-cols-1 md:grid-cols-2 border-t editorial-border">
+                        <div class="p-12 flex flex-col justify-between border-r editorial-border hover:bg-white transition-colors duration-500">
+                            <span class="text-3xl font-serif leading-tight">Premium <br/>Quality</span>
+                            <p class="text-[11px] opacity-70 leading-relaxed max-w-[200px]">Carefully selected natural ingredients <br/>crafted with absolute purity.</p>
+                        </div>
+                        <div class="p-12 flex flex-col justify-between bg-white/40 hover:bg-white transition-colors duration-500">
+                            <span class="text-3xl font-serif leading-tight">Ancient <br/>Tradition</span>
+                            <p class="text-[11px] opacity-70 leading-relaxed max-w-[200px]">Inspired by Vedic rituals and <br/>Indian spiritual heritage.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PRODUCTS PAGE -->
+        <div id="products" class="page-content">
+            <div class="container mx-auto px-12 mb-24 flex flex-col items-center text-center py-20">
+                <span class="editorial-label text-muted-gold mb-8 block italic">Our Curations</span>
+                <h2 class="text-6xl serif mb-8 tracking-tighter">Premium Natural Collections</h2>
+                <div class="w-20 h-[1px] bg-gold"></div>
+            </div>
+            <div class="container mx-auto px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-l border-t editorial-border pb-20">
+                <!-- Product Card 1 -->
+                <div class="p-12 border-r border-b editorial-border hover:bg-white transition-all group">
+                    <div class="h-48 overflow-hidden mb-10 border editorial-border p-2">
+                        <img src="https://images.unsplash.com/photo-1621252179027-94459d278660?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale brightness-90 group-hover:grayscale-0">
+                    </div>
+                    <h3 class="text-2xl serif mb-4">Premium Dhoop Cones</h3>
+                    <p class="text-[11px] opacity-70 mb-8 leading-relaxed uppercase tracking-widest">Elegant aromatic cones for meditation.</p>
+                    <button class="w-full py-4 border border-earth text-[10px] uppercase tracking-widest font-bold hover:bg-earth hover:text-white transition-all">Inquire Details</button>
+                </div>
+                <!-- Product Card 2 -->
+                <div class="p-12 border-r border-b editorial-border hover:bg-white transition-all group">
+                    <div class="h-48 overflow-hidden mb-10 border editorial-border p-2">
+                        <img src="https://images.unsplash.com/photo-1544126592-807daa2b567b?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale brightness-90 group-hover:grayscale-0">
+                    </div>
+                    <h3 class="text-2xl serif mb-4">Traditional Dhoop Cups</h3>
+                    <p class="text-[11px] opacity-70 mb-8 leading-relaxed uppercase tracking-widest">Inspired by ancient temple rituals.</p>
+                    <button class="w-full py-4 border border-earth text-[10px] uppercase tracking-widest font-bold hover:bg-earth hover:text-white transition-all">Inquire Details</button>
+                </div>
+                <!-- Product Card 3 -->
+                <div class="p-12 border-r border-b editorial-border hover:bg-white transition-all group">
+                    <div class="h-48 overflow-hidden mb-10 border editorial-border p-2">
+                        <img src="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale brightness-90 group-hover:grayscale-0">
+                    </div>
+                    <h3 class="text-2xl serif mb-4">Herbal Dhoop Sticks</h3>
+                    <p class="text-[11px] opacity-70 mb-8 leading-relaxed uppercase tracking-widest">Crafted for yoga and wellness spaces.</p>
+                    <button class="w-full py-4 border border-earth text-[10px] uppercase tracking-widest font-bold hover:bg-earth hover:text-white transition-all">Inquire Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CORPORATE PAGE -->
+        <div id="corporate" class="page-content">
+            <div class="container mx-auto px-12 mb-24 grid lg:grid-cols-2 lg:items-end py-20">
+                <div>
+                  <span class="editorial-label text-muted-gold mb-8 block italic">Bespoke Solutions</span>
+                  <h2 class="text-5xl lg:text-7xl serif tracking-tighter">Gifting with <br/> Meaning & <br/> <span class="italic">Tradition</span></h2>
+                </div>
+                <p class="max-w-sm text-earth/70 text-sm leading-relaxed mt-12 lg:mt-0">
+                  Modern businesses are choosing thoughtful and wellness-oriented gifting experiences. Jagruti Enterprise offers solutions that combine spirituality and elegant presentation.
+                </p>
+            </div>
+            <div class="container mx-auto px-12 grid grid-cols-1 md:grid-cols-2 gap-0 border-t border-l editorial-border">
+                <div class="p-12 border-r border-b editorial-border bg-white/40 hover:bg-white transition-colors duration-500 min-h-[300px] flex flex-col justify-between">
+                    <h3 class="text-3xl serif italic text-muted-gold">Custom Branding</h3>
+                    <p class="text-[11px] opacity-70 uppercase tracking-widest leading-relaxed max-w-xs">Personalized packaging with your company logo and custom messages.</p>
+                </div>
+                <div class="p-12 border-r border-b editorial-border bg-white/40 hover:bg-white transition-colors duration-500 min-h-[300px] flex flex-col justify-between">
+                    <h3 class="text-3xl serif italic text-muted-gold">Employee Wellness</h3>
+                    <p class="text-[11px] opacity-70 uppercase tracking-widest leading-relaxed max-w-xs">Thoughtful baskets designed to promote peace and focus at home.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- WISDOM PAGE -->
+        <div id="wisdom" class="page-content">
+            <div class="container mx-auto px-12 py-20">
+                <div class="grid lg:grid-cols-2 gap-24 items-center mb-40">
+                   <div class="border editorial-border p-4">
+                      <img src="https://images.unsplash.com/photo-1544126592-807daa2b567b?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover filter grayscale opacity-90">
+                   </div>
+                   <div>
+                      <span class="editorial-label text-muted-gold mb-8 block italic">Ancient Heritage</span>
+                      <h2 class="text-6xl lg:text-7xl serif mb-10 leading-[0.9] tracking-tighter">Ancient Wisdom for <br/> Conscious <span class="italic">Living</span></h2>
+                      <div class="space-y-8 text-sm text-earth/80 leading-relaxed max-w-md">
+                        <p>Indian traditions recognized the importance of natural fragrance. Dhoop created harmony in temples and homes for centuries.</p>
+                        <div class="p-10 border editorial-border bg-white italic font-serif text-2xl text-muted-gold">
+                          "Cow dung was traditionally regarded as a natural purifier and an important part of sacred Indian rituals."
+                        </div>
+                      </div>
+                   </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="contact" class="page-content">
+            <div class="container mx-auto px-12 py-20">
+                <div class="grid lg:grid-cols-2 gap-24">
+                  <div>
+                    <span class="editorial-label text-muted-gold mb-8 block italic">Journal</span>
+                    <h2 class="text-6xl serif mb-10 tracking-tighter leading-none">Connect with <br/> Jagruti</h2>
+                    <p class="text-[11px] opacity-70 leading-loose uppercase tracking-widest max-w-sm mb-16">Whether you seek premium dhoop products or wholesale partnerships, our team is at your service.</p>
+                    
+                    <div class="space-y-12">
+                       <div class="flex gap-8 items-start">
+                          <div class="w-12 h-12 border border-gold/20 flex items-center justify-center text-muted-gold shrink-0 italic">Loc</div>
+                          <div>
+                             <h4 class="editorial-label text-muted-gold mb-1 block">Office Location</h4>
+                             <p class="text-[11px] font-bold uppercase tracking-widest">Ahmedabad, Gujarat, India</p>
+                          </div>
+                       </div>
+                       <div class="flex gap-8 items-start">
+                          <div class="w-12 h-12 border border-gold/20 flex items-center justify-center text-muted-gold shrink-0 italic">Msg</div>
+                          <div>
+                             <h4 class="editorial-label text-muted-gold mb-1 block">Business Inquiry</h4>
+                             <p class="text-[11px] font-bold uppercase tracking-widest">office@jagrutienterprise.org</p>
+                          </div>
+                       </div>
+                    </div>
+                  </div>
+                  
+                  <div class="bg-white p-16 border editorial-border">
+                     <form onsubmit="event.preventDefault(); alert('Inquiry sent successfully!');" class="space-y-10">
+                        <div class="grid md:grid-cols-2 gap-10">
+                           <div class="space-y-2 border-b editorial-border pb-2">
+                              <label class="text-[9px] font-bold uppercase tracking-widest opacity-40">Your Name</label>
+                              <input type="text" class="w-full bg-transparent border-none p-0 focus:ring-0 text-sm uppercase tracking-widest outline-none" placeholder="FULL NAME">
+                           </div>
+                           <div class="space-y-2 border-b editorial-border pb-2">
+                              <label class="text-[9px] font-bold uppercase tracking-widest opacity-40">Email Address</label>
+                              <input type="email" class="w-full bg-transparent border-none p-0 focus:ring-0 text-sm uppercase tracking-widest outline-none" placeholder="EMAIL@EXAMPLE.COM">
+                           </div>
+                        </div>
+                        <div class="space-y-2 border-b editorial-border pb-2">
+                           <label class="text-[9px] font-bold uppercase tracking-widest opacity-40">Narrative</label>
+                           <textarea rows="3" class="w-full bg-transparent border-none p-0 focus:ring-0 text-sm uppercase tracking-widest outline-none resize-none" placeholder="YOUR MESSAGE"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-6 bg-earth text-sandalwood text-[10px] font-bold uppercase tracking-[0.3em] shadow-2xl hover:brightness-125 transition-all">
+                            Dispatch Inquiry
+                        </button>
+                     </form>
+                  </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="pt-24 border-t editorial-border bg-sandalwood mt-auto">
+        <div class="container mx-auto px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+            <div class="space-y-8">
+                <div class="flex flex-col">
+                    <span class="font-serif text-3xl tracking-tighter leading-none uppercase">JAGRUTI</span>
+                    <span class="text-[10px] tracking-[0.3em] uppercase opacity-70">Enterprise • Ahmedabad</span>
+                </div>
+                <p class="text-[11px] text-earth/70 uppercase tracking-widest leading-loose max-w-[200px]">
+                    Preserving sacred Indian practices since inception.
+                </p>
+            </div>
+            
+            <div>
+                <h4 class="editorial-label text-muted-gold mb-10 block italic">Discover</h4>
+                <ul class="space-y-6 text-[11px] font-bold uppercase tracking-widest opacity-60">
+                    <li><button onclick="showPage('home')" class="hover:opacity-100 transition-opacity">Heritage</button></li>
+                    <li><button onclick="showPage('products')" class="hover:opacity-100 transition-opacity">Collections</button></li>
+                    <li><button onclick="showPage('corporate')" class="hover:opacity-100 transition-opacity">Corporate Gifting</button></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="editorial-label text-muted-gold mb-10 block italic">Journal</h4>
+                <p class="text-[11px] opacity-60 mb-8 uppercase tracking-widest leading-relaxed">Join our soulful community for spiritual insights.</p>
+                <div class="flex border-b border-earth pb-2 items-center">
+                    <input type="email" placeholder="YOUR EMAIL" class="bg-transparent border-none text-[10px] flex-1 outline-none uppercase tracking-[0.2em]">
+                    <button class="opacity-50 hover:opacity-100 px-2 transition-opacity">Go</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="h-20 border-t editorial-border flex items-center justify-between px-12">
+           <div class="flex gap-8 items-center">
+             <span class="text-[10px] uppercase tracking-widest font-bold">Sustainability Focused</span>
+             <div class="w-10 h-[1px] bg-gold/50"></div>
+             <span class="text-[10px] uppercase tracking-widest font-bold">Eco-Conscious Living</span>
+           </div>
+           <p class="text-[10px] uppercase tracking-widest font-bold opacity-40">&copy; 2026 Jagruti Enterprise</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating -->
+    <a href="https://wa.me/#" class="fixed bottom-10 right-10 z-[100] w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform">
+        <span class="font-bold">WA</span>
+    </a>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            // Show requested page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update nav styles
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if(link.getAttribute('data-page') === pageId) {
+                    link.classList.add('opacity-100', 'border-b', 'border-earth');
+                    link.classList.remove('opacity-50');
+                } else {
+                    link.classList.remove('opacity-100', 'border-b', 'border-earth');
+                    link.classList.add('opacity-50');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('py-4', 'shadow-sm');
+                navbar.classList.remove('py-8');
+            } else {
+                navbar.classList.add('py-8');
+                navbar.classList.remove('py-4', 'shadow-sm');
+            }
+        });
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
